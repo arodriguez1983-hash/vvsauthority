@@ -583,6 +583,19 @@ main { flex: 1; }
   margin-top: 8px;
 }
 .empty-cart { text-align: center; padding: 48px 20px; }
+.grid.is-empty {
+  display: block;
+}
+.empty-collection {
+  text-align: center;
+  padding: 48px 20px;
+  max-width: 640px;
+  margin: 0 auto;
+}
+.empty-collection .cta-row {
+  justify-content: center;
+  margin-top: 22px;
+}
 
 /* Contact */
 .contact-grid {

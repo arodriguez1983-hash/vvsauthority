@@ -330,15 +330,30 @@
       var list;
       if (cat === "featured") {
         list = PRODUCTS.filter(function (p) { return p.featured; });
+        if (!list.length) {
+          list = PRODUCTS.filter(function (p) { return p.category === "gemstones"; });
+        }
       } else if (cat) {
         list = PRODUCTS.filter(function (p) { return p.category === cat; });
       } else {
         list = PRODUCTS.slice();
       }
       if (!list.length) {
-        container.innerHTML = '<div class="notice center empty-cart"><h2>More coming soon</h2><p>This collection is being updated. Message us on Whatnot or the contact page for current availability.</p></div>';
+        var filters = container.parentElement && container.parentElement.querySelector(".filters");
+        if (filters) filters.setAttribute("hidden", "hidden");
+        container.classList.add("is-empty");
+        container.innerHTML =
+          '<div class="notice center empty-collection">' +
+            "<h2>New stones are added after each show</h2>" +
+            "<p>Check back soon or watch us live on Whatnot. Until then, shop the certified lab-grown gemstones currently listed.</p>" +
+            '<div class="cta-row">' +
+              '<a class="btn primary" href="https://www.whatnot.com/user/vvs_authority" target="_blank" rel="noopener noreferrer">Watch us live on Whatnot</a>' +
+              '<a class="btn" href="gemstones.html">Shop gemstones</a>' +
+            "</div>" +
+          "</div>";
         return;
       }
+      container.classList.remove("is-empty");
       container.innerHTML = list.map(productCardHTML).join("");
     });
   }
@@ -426,9 +441,9 @@
       listEl.innerHTML =
         '<div class="notice center empty-cart">' +
           "<h2>Your cart is empty</h2>" +
-          "<p>Browse the collections and add pieces you love.</p>" +
+          "<p>Browse the certified lab-grown gemstones currently listed, or watch us live on Whatnot.</p>" +
           '<div class="cta-row" style="justify-content:center">' +
-            '<a class="btn primary" href="diamonds.html">Shop diamonds</a>' +
+            '<a class="btn primary" href="gemstones.html">Shop gemstones</a>' +
             '<a class="btn" href="index.html">Back to home</a>' +
           "</div>" +
         "</div>";
