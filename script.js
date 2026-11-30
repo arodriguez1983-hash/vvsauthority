@@ -66,6 +66,14 @@
     return !!(product && product.contactToBuy && !isBuyable(product));
   }
 
+  function isWhatnotBuy(product) {
+    return !!(product && product.whatnotTitle && !isBuyable(product));
+  }
+
+  function whatnotHref() {
+    return WHATNOT_URL;
+  }
+
   function isExamplePrice(product) {
     return !!(
       product &&
@@ -108,6 +116,10 @@
     if (qty < 1) return;
     var product = findProduct(id);
     if (!product) return;
+    if (isWhatnotBuy(product)) {
+      window.open(WHATNOT_URL, "_blank", "noopener,noreferrer");
+      return;
+    }
     // Live PayPal links on this site are fixed-price for a single piece.
     // Quantity is not sent to PayPal, so buyable items stay at qty 1.
     if (isBuyable(product)) qty = 1;
@@ -182,6 +194,10 @@
       window.open(product.paypalLink, "_blank", "noopener,noreferrer");
       return;
     }
+    if (isWhatnotBuy(product)) {
+      window.open(WHATNOT_URL, "_blank", "noopener,noreferrer");
+      return;
+    }
     window.location.href = CONTACT_HREF;
   }
 
@@ -193,6 +209,15 @@
         '" target="_blank" rel="noopener noreferrer" data-buy-now="' +
         escapeHtml(product.id) +
         '">Buy Now</a>'
+      );
+    }
+    if (isWhatnotBuy(product)) {
+      return (
+        '<a class="btn primary small" href="' +
+        escapeHtml(WHATNOT_URL) +
+        '" target="_blank" rel="noopener noreferrer" data-buy-now="' +
+        escapeHtml(product.id) +
+        '">Buy on Whatnot</a>'
       );
     }
     var label = isContactToBuy(product) ? "Message us to buy" : "Coming soon / message us";
@@ -271,12 +296,16 @@
       '<article class="product" data-product-id="' + escapeHtml(product.id) + '">' +
         media +
         "<div>" +
-          '<span class="tag">' + escapeHtml(categoryLabel(product.category)) + "</span>" +
+          '<div class="product-tags">' +
+            '<span class="tag">' + escapeHtml(categoryLabel(product.category)) + "</span>" +
+            (product.cert ? '<span class="tag cert">' + escapeHtml(product.cert) + " Certified</span>" : "") +
+          "</div>" +
           "<h3>" + escapeHtml(product.name) + "</h3>" +
           "<p>" + escapeHtml(product.description) + "</p>" +
+          (isWhatnotBuy(product) ? '<p class="one-of-a-kind">One of a kind — once it&#39;s sold, it&#39;s gone</p>' : "") +
           '<p class="price">' + formatPrice(product) + priceNote + "</p>" +
           '<div class="product-actions">' +
-            '<button type="button" class="btn small" data-add-to-cart="' + escapeHtml(product.id) + '">Add to Cart</button>' +
+            (isWhatnotBuy(product) ? "" : '<button type="button" class="btn small" data-add-to-cart="' + escapeHtml(product.id) + '">Add to Cart</button>') +
             buyNowButton(product) +
           "</div>" +
         "</div>" +
@@ -357,6 +386,8 @@
 
       var buyAction = buyable
         ? '<a class="btn primary small" href="' + escapeHtml(product.paypalLink) + '" target="_blank" rel="noopener noreferrer">Buy Now</a>'
+        : isWhatnotBuy(product)
+          ? '<a class="btn primary small" href="' + escapeHtml(WHATNOT_URL) + '" target="_blank" rel="noopener noreferrer">Buy on Whatnot</a>'
         : '<a class="btn small" href="' + CONTACT_HREF + '">' + (contactBuy ? "Message us to buy" : "Coming soon / message us") + "</a>";
 
       var qtyControls;
@@ -596,6 +627,7 @@
     findProduct: findProduct,
     isBuyable: isBuyable,
     isContactToBuy: isContactToBuy,
+    isWhatnotBuy: isWhatnotBuy,
     isExamplePrice: isExamplePrice,
     formatPrice: formatPrice,
     renderProductContainers: renderProductContainers,
