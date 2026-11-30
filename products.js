@@ -301,14 +301,14 @@ const PRODUCTS = [
   },
   {
     id: "yag-neon-blue-2-63ct",
-    name: "2.63 CT Neon Blue YAG 7-Point Star Cut",
+    name: "2.63 CT Neon Blue Paraiba YAG 7-Point Star Cut",
     category: "gemstones",
     price: 120, // Official Whatnot Buy It Now amount (USD 120.00)
     image: "assets/images/yag-neon-blue-2-63ct.jpg",
-    imageAlt: "Lab-created 2.63 carat neon blue YAG, 7-point star cut, shown with its IGL report",
-    description: "Lab-created neon blue YAG (yttrium aluminum garnet), 7-point star cut. IGL Certified. One of a kind — once it's sold, it's gone.",
+    imageAlt: "Lab-created 2.63 carat neon blue Paraiba YAG, 7-point star cut, shown with its IGL report",
+    description: "Lab-created neon blue Paraiba YAG (yttrium aluminum garnet), 7-point star cut. IGL Certified. One of a kind — once it's sold, it's gone.",
     cert: "IGL",
-    whatnotTitle: "2.63 CT Neon Blue YAG 7-Point Star Cut | IGL Report Included",
+    whatnotTitle: "2.63 CT Neon Blue Paraiba YAG 7-Point Star Cut | IGL Report Included",
     paypalLink: "",
     placeholder: false,
     featured: false
