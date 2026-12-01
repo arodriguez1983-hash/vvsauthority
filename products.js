@@ -118,20 +118,6 @@ const PRODUCTS = [
     featured: false
   },
   {
-    id: "emerald-green-0-48ct",
-    name: "0.48 CT Green Lab-Grown Emerald Emerald Cut",
-    category: "gemstones",
-    price: 65, // Official Whatnot Buy It Now amount (USD 65.00)
-    image: "assets/images/emerald-green-0-48ct.jpg",
-    imageAlt: "Lab-grown 0.48 carat green emerald, emerald cut, shown with its IGL report",
-    description: "Lab-grown green emerald, emerald cut, about 4.0 × 6.0 × 2.7 mm. IGL Certified, report IGL26110101403. One of a kind — once it's sold, it's gone.",
-    cert: "IGL",
-    whatnotTitle: "0.48 CT Green Lab-Grown Emerald Emerald Cut | IGL Report Included",
-    paypalLink: "",
-    placeholder: false,
-    featured: false
-  },
-  {
     id: "sapphire-morgan-orange-3-42ct",
     name: "3.42 CT Morgan Orange Lab-Grown Sapphire Oval Brilliant Cut",
     category: "gemstones",
